@@ -1,318 +1,381 @@
 import Link from "next/link";
+import { AutoSlideShowcase } from "@/components/landing/AutoSlideShowcase";
 import { EDITIONS } from "@/lib/bilik-cetak/editions";
 
 export default function HomePage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 space-y-14 sm:space-y-20">
-      {/* Hero Pembuka */}
-      <section className="border-b border-border pb-10 sm:pb-12">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8 space-y-4">
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
-              Ruang Cetak &amp; Arsip Skena / jaskiding.xyz
-            </p>
-            <h1 className="font-display font-black uppercase tracking-tight leading-[0.95] text-[clamp(2.75rem,7vw,5.5rem)] text-ink">
-              NIRWAKTU
-            </h1>
-            <p className="font-display text-xl sm:text-2xl font-bold leading-snug text-ink max-w-2xl">
-              Simpan malam ini sebelum waktu sempat mencurinya.
-            </p>
-            <p className="text-base leading-relaxed text-muted max-w-xl">
-              Meja arsip cetak untuk anak skena musik indie: bilik foto bertekstur kertas, kartu lagu Sisi B, dan kartu identitas. Semua foto diproses langsung di browser kamu.
-            </p>
-          </div>
+    <div className="w-full">
+      {/* Screen 1: Editorial Hero Header + Full-Bleed Horizontal Poster Slider */}
+      <section aria-label="Pembuka NIRWAKTU" className="space-y-6 pb-8">
+        <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 sm:pt-10">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7 min-w-0 space-y-3">
+              <p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
+                Ruang Cetak &amp; Arsip Skena / jaskiding.xyz
+              </p>
+              <h1 className="font-display font-black uppercase tracking-tight leading-[0.94] text-[clamp(3rem,7vw,5.75rem)] text-ink">
+                NIRWAKTU
+              </h1>
+              <p className="font-display text-xl sm:text-2xl font-bold leading-snug text-ink max-w-xl">
+                Simpan malam ini sebelum waktu sempat mencurinya.
+              </p>
+            </div>
 
-          <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3">
-            <Link
-              href="/bilik-cetak"
-              className="inline-flex min-h-[48px] items-center justify-center border-2 border-border bg-accent-bg px-6 py-3 font-display text-sm font-extrabold uppercase tracking-wider text-accent-ink transition-transform hover:-translate-y-0.5 active:translate-y-0"
-            >
-              Masuk Bilik Cetak
-            </Link>
-            <p className="font-mono text-xs text-muted lg:text-right">
-              Tanpa login. Tanpa unggah ke server.
-            </p>
+            <div className="lg:col-span-5 min-w-0 space-y-4">
+              <p className="text-base leading-relaxed text-muted">
+                Studio cetak web untuk anak skena musik indie: bilik foto bertekstur kertas, kartu lagu Sisi B, dan kartu identitas. Semua diproses langsung di browser.
+              </p>
+              <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
+                <Link
+                  href="/bilik-cetak"
+                  className="inline-flex min-h-[48px] items-center justify-center border-2 border-border bg-accent-bg px-6 py-3 font-display text-sm font-extrabold uppercase tracking-wider text-accent-ink transition-transform hover:-translate-y-0.5 active:translate-y-0"
+                >
+                  Masuk Bilik Cetak
+                </Link>
+                <a
+                  href="#ruang-nirwaktu"
+                  className="inline-flex min-h-[48px] items-center justify-center border-2 border-border bg-sky px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider text-sky-ink transition-transform hover:-translate-y-0.5 active:translate-y-0"
+                >
+                  Gulir ke Daftar Ruang
+                </a>
+              </div>
+              <div
+                aria-hidden="true"
+                className="grid grid-cols-4 h-2 border border-border max-w-xs"
+              >
+                <span className="bg-[#73A5CA]" />
+                <span className="bg-[#FFE9A9]" />
+                <span className="bg-[#FFCB56]" />
+                <span className="bg-[#FF933E]" />
+              </div>
+            </div>
           </div>
         </div>
+
+        <AutoSlideShowcase />
       </section>
 
-      {/* Section 2: Meja Arsip (Asymmetric 3 Printed Artifacts) */}
-      <section aria-labelledby="meja-arsip-heading" className="space-y-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-border-subtle pb-3">
-          <h2
-            id="meja-arsip-heading"
-            className="font-display text-2xl sm:text-3xl font-black uppercase tracking-tight text-ink"
-          >
-            Meja Arsip
-          </h2>
-          <span className="font-mono text-xs text-muted">
-            Pilih satu benda cetak untuk mulai bekerja
-          </span>
-        </div>
-
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-12 lg:items-stretch">
-          {/* Artifact 01: Bilik Cetak (Tall vertical strip flagship) */}
-          <article className="md:col-span-2 lg:col-span-5 flex flex-col justify-between border-2 border-border bg-surface p-5 sm:p-6">
-            <div className="space-y-5">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-xs font-bold uppercase tracking-wider bg-highlight text-highlight-ink border border-border px-2.5 py-1">
-                  01 / Siap Dipakai
-                </span>
-                <span className="font-mono text-xs text-muted">
-                  PHOTOBOOTH
-                </span>
-              </div>
-
-              {/* Blank 4-Slot Vertical Contact Strip Visual */}
-              <Link
-                href="/bilik-cetak"
-                aria-label="Buka 01. Bilik Cetak"
-                className="group block border border-border bg-surface-alt p-4 transition-transform hover:-translate-y-0.5"
-              >
-                <div className="mx-auto max-w-[210px] border-2 border-border bg-bg p-3 relative">
-                  {/* Duct tape accent */}
-                  <div
-                    aria-hidden="true"
-                    className="mx-auto -mt-5 mb-2 h-4 w-16 border border-border bg-surface-alt/90 -rotate-2"
-                  />
-                  <div className="flex items-center justify-between border-b border-border pb-1.5 mb-2.5">
-                    <span className="font-display text-xs font-black tracking-tight text-ink">
-                      NIRWAKTU
-                    </span>
-                    <span className="font-mono text-[10px] text-muted">
-                      EDISI 01
-                    </span>
+      {/* Scroll-Down Room Sections */}
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 space-y-14 sm:space-y-20">
+        {/* Scroll-Down Section 01: 01. BILIK CETAK */}
+        <section
+          id="ruang-nirwaktu"
+          aria-labelledby="ruang-01-heading"
+          className="scroll-mt-20 space-y-6"
+        >
+          <div className="border-2 border-border bg-surface p-6 sm:p-10">
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+              {/* Layered Visual Preview of Strip + Bento + Karcis */}
+              <div className="lg:col-span-6 border border-border bg-surface-alt p-4 sm:p-6">
+                <div className="grid grid-cols-12 gap-3 items-end">
+                  {/* 4-Strip */}
+                  <div className="col-span-5 border-2 border-[#121212] bg-[#FFF8E7] p-2 text-[#121212]">
+                    <div className="mb-1.5 flex items-center justify-between font-mono text-[9px] font-bold">
+                      <span>4-STRIP</span>
+                      <span>01A</span>
+                    </div>
+                    <div className="space-y-1.5">
+                      {["#FF933E", "#FFCB56", "#73A5CA", "#FFE9A9"].map(
+                        (tone, idx) => (
+                          <div
+                            key={tone}
+                            className="h-9 border border-[#121212] flex items-center justify-between px-2"
+                            style={{ backgroundColor: tone }}
+                          >
+                            <span className="font-mono text-[9px] font-bold">
+                              0{idx + 1}A
+                            </span>
+                            <span className="h-2 w-2 border border-[#121212] bg-[#FFF8E7]" />
+                          </div>
+                        ),
+                      )}
+                    </div>
                   </div>
 
-                  <div className="space-y-2">
-                    {["01A", "02A", "03A", "04A"].map((code) => (
-                      <div
-                        key={code}
-                        className="relative flex h-12 items-center justify-between border border-dashed border-border-subtle bg-surface px-2.5"
-                      >
-                        <span className="font-mono text-[10px] text-muted">
-                          {code}
-                        </span>
-                        <span
-                          aria-hidden="true"
-                          className="h-3 w-3 border border-border-subtle"
-                        />
-                        <span className="font-mono text-[10px] text-muted">
-                          SLOT FOTO
-                        </span>
+                  {/* Bento + Karcis stack */}
+                  <div className="col-span-7 space-y-3">
+                    <div className="border-2 border-[#121212] bg-[#FFE9A9] p-2.5 text-[#121212]">
+                      <div className="mb-1.5 flex items-center justify-between font-mono text-[9px] font-bold">
+                        <span>BENTO GRID</span>
+                        <span>ASIMETRIS</span>
                       </div>
-                    ))}
-                  </div>
+                      <div className="grid grid-cols-3 gap-1.5">
+                        <div className="col-span-2 h-20 border border-[#121212] bg-[#73A5CA] p-1.5 font-mono text-[9px] font-bold">
+                          UTAMA
+                        </div>
+                        <div className="col-span-1 flex flex-col gap-1.5">
+                          <div className="flex-1 border border-[#121212] bg-[#FF933E]" />
+                          <div className="flex-1 border border-[#121212] bg-[#FFCB56]" />
+                        </div>
+                      </div>
+                    </div>
 
-                  <div className="mt-2.5 flex items-center justify-between border-t border-border pt-1.5">
-                    <span className="font-mono text-[9px] text-muted">
-                      JASKIDING.XYZ
-                    </span>
-                    <span className="font-mono text-[9px] font-bold text-accent group-hover:underline">
-                      BUKA BILIK
-                    </span>
+                    <div className="border-2 border-[#121212] bg-[#FFCB56] p-2.5 text-[#121212] flex items-center justify-between">
+                      <div>
+                        <p className="font-display text-xs font-black uppercase">
+                          3-STRIP KARCIS
+                        </p>
+                        <p className="font-mono text-[9px]">
+                          Sobekan tiket &amp; barcode
+                        </p>
+                      </div>
+                      <span className="border border-[#121212] bg-[#FFF8E7] px-2 py-0.5 font-mono text-[9px] font-bold">
+                        GIG PASS
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </Link>
+              </div>
 
-              <div className="space-y-2">
-                <h3 className="font-display text-2xl font-black uppercase tracking-tight text-ink">
+              {/* Copy & Direct CTA */}
+              <div className="lg:col-span-6 space-y-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="border border-border bg-highlight px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-highlight-ink">
+                    01 / Siap Dipakai
+                  </span>
+                  <span className="font-mono text-xs uppercase text-muted">
+                    PHOTOBOOTH ZINE
+                  </span>
+                </div>
+
+                <h2
+                  id="ruang-01-heading"
+                  className="font-display text-3xl sm:text-4xl font-black uppercase tracking-tight text-ink"
+                >
                   01. Bilik Cetak
-                </h3>
-                <p className="text-sm leading-relaxed text-muted">
-                  Ambil foto dari kamera atau unggah dari galeri, pilih empat format strip termasuk Bento Grid, lapisi tekstur kertas lipat dan filter film, lalu hias dengan stiker zine dan label Dymo.
+                </h2>
+
+                <p className="text-base leading-relaxed text-muted">
+                  Ambil foto langsung dari kamera dengan countdown atau unggah dari galeri. Atur posisi dan zoom tiap foto, pilih empat format termasuk Bento Grid, lapisi tekstur kertas lipat, lalu hias dengan stiker dan label Dymo.
                 </p>
-              </div>
 
-              <ul className="space-y-1.5 border-t border-border-subtle pt-3 font-mono text-xs text-ink">
-                <li>4 layout: 4-Strip, 2x2 Grid, 3-Karcis, Bento Grid</li>
-                <li>6 edisi frame dengan 3 pilihan warna kertas</li>
-                <li>4 tekstur specimen + stiker drag, putar, resize</li>
-              </ul>
+                <ul className="grid gap-2 sm:grid-cols-2 border-t border-border-subtle pt-3 font-mono text-xs text-ink">
+                  <li>4 layout: 4-Strip, 2x2, Karcis, Bento</li>
+                  <li>6 edisi frame x 3 warna kertas</li>
+                  <li>4 tekstur specimen + filter analog</li>
+                  <li>Download PNG &amp; IG Story 9:16</li>
+                </ul>
+
+                <div className="pt-2">
+                  <Link
+                    href="/bilik-cetak"
+                    className="inline-flex min-h-[48px] items-center justify-center border-2 border-border bg-accent-bg px-6 py-3 font-display text-sm font-extrabold uppercase tracking-wider text-accent-ink transition-transform hover:-translate-y-0.5"
+                  >
+                    Buka Bilik Cetak
+                  </Link>
+                </div>
+              </div>
             </div>
-
-            <div className="pt-6">
-              <Link
-                href="/bilik-cetak"
-                className="inline-flex min-h-[44px] w-full items-center justify-center border-2 border-border bg-accent-bg px-4 py-2.5 font-display text-sm font-extrabold uppercase tracking-wider text-accent-ink hover:opacity-95"
-              >
-                Buka Bilik Cetak
-              </Link>
-            </div>
-          </article>
-
-          {/* Right Column: Artifacts 02 & 03 stacked with different internal structures */}
-          <div className="md:col-span-2 lg:col-span-7 flex flex-col gap-6">
-            {/* Artifact 02: Sisi B (Cassette Shell layout) */}
-            <article className="flex-1 border-2 border-border bg-surface p-5 sm:p-6 flex flex-col justify-between gap-5">
-              <div className="grid gap-5 sm:grid-cols-12 sm:items-center">
-                {/* Cassette blank illustration */}
-                <div className="sm:col-span-5 border border-border bg-surface-alt p-3">
-                  <div className="border-2 border-border bg-bg p-3 space-y-2.5">
-                    <div className="flex items-center justify-between border-b border-border pb-1">
-                      <span className="font-mono text-[10px] font-bold text-ink">
-                        SISI B / 90 MENIT
-                      </span>
-                      <span className="font-mono text-[10px] text-muted">
-                        9:16
-                      </span>
-                    </div>
-                    <div className="h-3 border-b border-dotted border-border-subtle" />
-                    <div className="h-3 border-b border-dotted border-border-subtle" />
-                    <div className="flex items-center justify-center gap-4 border border-border bg-surface py-2">
-                      <span
-                        aria-hidden="true"
-                        className="h-5 w-5 rounded-full border-2 border-border"
-                      />
-                      <span className="h-2 w-10 border border-border bg-surface-alt" />
-                      <span
-                        aria-hidden="true"
-                        className="h-5 w-5 rounded-full border-2 border-border"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <div className="sm:col-span-7 space-y-2.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-semibold uppercase tracking-wider border border-border-subtle px-2 py-0.5 text-muted">
-                      02 / Segera Hadir (Fase 2)
-                    </span>
-                  </div>
-                  <h3 className="font-display text-xl sm:text-2xl font-black uppercase tracking-tight text-ink">
-                    02. Sisi B
-                  </h3>
-                  <p className="text-sm leading-relaxed text-muted">
-                    Kartu lagu vertikal 9:16 siap Story. Pilih lagu favoritmu lalu corat-coret kabel earphone atau lirik dengan kuas Tip-Ex, spidol permanen, dan stabilo.
-                  </p>
-                  <div className="pt-1">
-                    <Link
-                      href="/sisi-b"
-                      className="inline-flex min-h-[44px] items-center border border-border bg-bg px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-ink hover:bg-surface-alt"
-                    >
-                      Lihat Rencana Sisi B
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            {/* Artifact 03: Identitas (Vintage Pass layout) */}
-            <article className="flex-1 border-2 border-border bg-surface p-5 sm:p-6 flex flex-col justify-between gap-5">
-              <div className="grid gap-5 sm:grid-cols-12 sm:items-center">
-                <div className="sm:col-span-7 space-y-2.5 order-2 sm:order-1">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-semibold uppercase tracking-wider border border-border-subtle px-2 py-0.5 text-muted">
-                      03 / Segera Hadir (Fase 3)
-                    </span>
-                  </div>
-                  <h3 className="font-display text-xl sm:text-2xl font-black uppercase tracking-tight text-ink">
-                    03. Identitas
-                  </h3>
-                  <p className="text-sm leading-relaxed text-muted">
-                    Pembuat kartu identitas dengan gaya dan tipografi terkunci: Paspor Nirwaktu, All Access Pass, dan Kartu Anggota. Cukup ganti pas foto, nama, dan tanda tangan.
-                  </p>
-                  <div className="pt-1">
-                    <Link
-                      href="/identitas"
-                      className="inline-flex min-h-[44px] items-center border border-border bg-bg px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-ink hover:bg-surface-alt"
-                    >
-                      Lihat Rencana Identitas
-                    </Link>
-                  </div>
-                </div>
-
-                {/* Blank ID Card Visual */}
-                <div className="sm:col-span-5 order-1 sm:order-2 border border-border bg-surface-alt p-3">
-                  <div className="border-2 border-dashed border-border bg-bg p-3 space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-[10px] font-bold uppercase text-ink">
-                        PASPOR NIRWAKTU
-                      </span>
-                      <span className="font-mono text-[10px] text-accent">
-                        PASS
-                      </span>
-                    </div>
-                    <div className="grid grid-cols-12 gap-2 items-center">
-                      <div className="col-span-5 h-16 border border-border bg-surface flex items-center justify-center font-mono text-[9px] text-muted">
-                        FOTO
-                      </div>
-                      <div className="col-span-7 space-y-1.5">
-                        <div className="h-2.5 border-b border-dotted border-border" />
-                        <div className="h-2.5 border-b border-dotted border-border" />
-                        <div className="h-2.5 border-b border-dotted border-border" />
-                        <span className="inline-block border border-accent px-1.5 py-0.5 font-mono text-[9px] font-bold text-accent -rotate-3">
-                          ARSIP
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </article>
           </div>
-        </div>
-      </section>
 
-      {/* Section 3: Katalog 6 Edisi Bilik Cetak */}
-      <section aria-labelledby="edisi-heading" className="space-y-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-border-subtle pb-3">
-          <h2
-            id="edisi-heading"
-            className="font-display text-2xl sm:text-3xl font-black uppercase tracking-tight text-ink"
-          >
-            Enam Edisi Frame
-          </h2>
-          <span className="font-mono text-xs text-muted">
-            Klik salah satu edisi untuk langsung membuka Bilik Cetak
-          </span>
-        </div>
+          {/* Quick-Launch 6 Editions directly tied to Bilik Cetak */}
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="font-display text-lg font-black uppercase tracking-tight text-ink">
+                Enam Edisi Frame Bilik Cetak
+              </h3>
+              <span className="font-mono text-xs text-muted">
+                Pilih edisi untuk langsung masuk dengan bingkai tersebut
+              </span>
+            </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {EDITIONS.map((edition) => {
-            const defaultPaper = edition.papers[edition.defaultPaperIndex];
-            return (
-              <Link
-                key={edition.id}
-                href={`/bilik-cetak?edisi=${edition.id}`}
-                className="group flex min-h-[44px] flex-col justify-between border border-border bg-surface p-4 transition-colors hover:bg-surface-alt"
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {EDITIONS.map((edition) => {
+                const defaultPaper = edition.papers[edition.defaultPaperIndex];
+                return (
+                  <Link
+                    key={edition.id}
+                    href={`/bilik-cetak?edisi=${edition.id}`}
+                    className="group flex min-h-[44px] flex-col justify-between border border-border bg-surface p-4 transition-colors hover:bg-surface-alt"
+                  >
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-mono text-xs font-bold text-muted">
+                          EDISI {edition.code}
+                        </span>
+                        <div className="flex items-center gap-1" aria-hidden="true">
+                          {edition.papers.map((paper) => (
+                            <span
+                              key={paper.id}
+                              className="h-3.5 w-3.5 border border-border"
+                              style={{ backgroundColor: paper.bg }}
+                              title={paper.name}
+                            />
+                          ))}
+                        </div>
+                      </div>
+                      <p className="font-display text-base font-black uppercase text-ink group-hover:underline">
+                        {edition.name}{" "}
+                        <span className="font-mono text-xs font-normal text-muted">
+                          / {edition.subtitle}
+                        </span>
+                      </p>
+                      <p className="text-sm text-muted">{edition.inspiration}</p>
+                    </div>
+
+                    <div className="mt-3 flex items-center justify-between border-t border-border-subtle pt-2 font-mono text-[11px] text-ink">
+                      <span>Kertas utama: {defaultPaper.name}</span>
+                      <span className="font-bold text-accent">Pakai Edisi</span>
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Scroll-Down Section 02: 02. SISI B */}
+        <section
+          aria-labelledby="ruang-02-heading"
+          className="border-2 border-border bg-surface-alt p-6 sm:p-10"
+        >
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7 space-y-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="border border-border bg-surface px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-ink">
+                  02 / Segera Hadir (Fase 2)
+                </span>
+                <span className="font-mono text-xs uppercase text-muted">
+                  KARTU LAGU 9:16 + SPIDOL
+                </span>
+              </div>
+
+              <h2
+                id="ruang-02-heading"
+                className="font-display text-3xl sm:text-4xl font-black uppercase tracking-tight text-ink"
               >
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-xs font-bold text-muted">
-                      EDISI {edition.code}
-                    </span>
-                    <div className="flex items-center gap-1" aria-hidden="true">
-                      {edition.papers.map((paper) => (
-                        <span
-                          key={paper.id}
-                          className="h-4 w-4 border border-border"
-                          style={{ backgroundColor: paper.bg }}
-                          title={paper.name}
-                        />
-                      ))}
+                02. Sisi B
+              </h2>
+
+              <p className="text-base leading-relaxed text-muted max-w-xl">
+                Seperti membalik kaset pita ke sisi paling personal. Cari lagu favoritmu atau isi manual, pilih gaya kartu player atau kaset, lalu corat-coret kabel earphone dan penggalan lirik di kanvas vertikal 9:16 dengan kuas Tip-Ex, spidol permanen, dan stabilo.
+              </p>
+
+              <div className="pt-2">
+                <Link
+                  href="/sisi-b"
+                  className="inline-flex min-h-[48px] items-center justify-center border-2 border-border bg-surface px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider text-ink hover:bg-highlight hover:text-highlight-ink"
+                >
+                  Lihat Rencana Sisi B
+                </Link>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 flex justify-center">
+              <div className="w-full max-w-[270px] border-2 border-[#121212] bg-[#121418] p-4 text-[#FFF6DF]">
+                <div className="mb-3 flex items-center justify-between font-mono text-[10px] text-[#FFE9A9]">
+                  <span>SISI B / 90 MENIT</span>
+                  <span>9:16 STORY</span>
+                </div>
+                <div className="border border-[#FFE9A9] bg-[#1A1D23] p-3 space-y-3">
+                  <div className="flex items-center gap-3">
+                    <div className="h-14 w-14 shrink-0 border border-[#FFE9A9] bg-[#FF933E] flex items-center justify-center">
+                      <svg viewBox="0 0 40 40" className="h-9 w-9" aria-hidden="true">
+                        <circle cx="20" cy="20" r="14" fill="#121212" />
+                        <circle cx="20" cy="20" r="4.5" fill="#FFCB56" />
+                      </svg>
+                    </div>
+                    <div className="min-w-0 flex-1 space-y-1.5">
+                      <div className="h-3 w-4/5 bg-[#FFF6DF]" />
+                      <div className="h-2.5 w-1/2 bg-[#73A5CA]" />
                     </div>
                   </div>
-                  <div className="flex items-baseline gap-2">
-                    <h3 className="font-display text-lg font-black uppercase text-ink group-hover:underline">
-                      {edition.name}
-                    </h3>
-                    <span className="font-mono text-xs text-muted">
-                      / {edition.subtitle}
+                  <div className="h-1.5 w-full bg-[#232832]">
+                    <div className="h-full w-3/5 bg-[#FFCB56]" />
+                  </div>
+                </div>
+                <svg
+                  viewBox="0 0 220 72"
+                  className="mt-3 h-14 w-full"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M24,10 C60,58 110,8 148,46 C168,66 192,22 204,26"
+                    fill="none"
+                    stroke="#FFF8E7"
+                    strokeWidth="2.6"
+                    strokeLinecap="round"
+                  />
+                  <circle cx="20" cy="10" r="5" fill="#FFCB56" />
+                  <rect x="200" y="21" width="12" height="10" fill="#73A5CA" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Scroll-Down Section 03: 03. IDENTITAS */}
+        <section
+          aria-labelledby="ruang-03-heading"
+          className="border-2 border-border bg-surface p-6 sm:p-10"
+        >
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-5 order-2 lg:order-1">
+              <div className="border-2 border-[#121212] bg-[#73A5CA] p-4 sm:p-5">
+                <div className="border-2 border-dashed border-[#121212] bg-[#FFE9A9] p-4 text-[#121212] space-y-3">
+                  <div className="flex items-center justify-between border-b border-[#121212] pb-1.5">
+                    <span className="font-mono text-[10px] font-bold uppercase">
+                      PASPOR NIRWAKTU
+                    </span>
+                    <span className="font-mono text-[10px] font-bold text-[#9A4704]">
+                      STYLE TERKUNCI
                     </span>
                   </div>
-                  <p className="text-sm text-muted">{edition.inspiration}</p>
+                  <div className="grid grid-cols-12 gap-3 items-center">
+                    <div className="col-span-5 aspect-[3/4] border-2 border-[#121212] bg-[#FFF8E7] flex items-center justify-center font-mono text-[10px]">
+                      PAS FOTO
+                    </div>
+                    <div className="col-span-7 space-y-2.5 font-mono text-[10px]">
+                      <div>
+                        <span className="block text-[9px] uppercase">Diterbitkan untuk</span>
+                        <div className="mt-1 h-3 border-b border-dotted border-[#121212]" />
+                      </div>
+                      <div>
+                        <span className="block text-[9px] uppercase">Kota &amp; Tanggal</span>
+                        <div className="mt-1 h-3 border-b border-dotted border-[#121212]" />
+                      </div>
+                      <span className="inline-block border border-[#121212] bg-[#FF933E] px-2 py-0.5 text-[9px] font-bold -rotate-3">
+                        ALL ACCESS PASS
+                      </span>
+                    </div>
+                  </div>
                 </div>
+              </div>
+            </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-border-subtle pt-2 font-mono text-[11px] text-ink">
-                  <span>Kertas utama: {defaultPaper.name}</span>
-                  <span className="font-bold text-accent">Pakai Edisi</span>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
+            <div className="lg:col-span-7 order-1 lg:order-2 space-y-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="border border-border bg-sky px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-sky-ink">
+                  03 / Segera Hadir (Fase 3)
+                </span>
+                <span className="font-mono text-xs uppercase text-muted">
+                  CARD MAKER TERKUNCI
+                </span>
+              </div>
+
+              <h2
+                id="ruang-03-heading"
+                className="font-display text-3xl sm:text-4xl font-black uppercase tracking-tight text-ink"
+              >
+                03. Identitas
+              </h2>
+
+              <p className="text-base leading-relaxed text-muted max-w-xl">
+                Buat kartu identitas skena dengan artstyle, stempel, dan tipografi yang sudah dikunci rapi. Cukup unggah pas foto, ketik nama dan kota, lalu bubuhkan tanda tangan untuk Paspor Nirwaktu, All Access Pass, atau Kartu Anggota Toko Kaset.
+              </p>
+
+              <div className="pt-2">
+                <Link
+                  href="/identitas"
+                  className="inline-flex min-h-[48px] items-center justify-center border-2 border-border bg-sky px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider text-sky-ink hover:bg-highlight hover:text-highlight-ink"
+                >
+                  Lihat Rencana Identitas
+                </Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
     </div>
   );
 }

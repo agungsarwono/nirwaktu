@@ -47,7 +47,7 @@ export function ThemeToggle() {
       aria-pressed={isDark}
       aria-label={
         isDark
-          ? "Ganti ke mode terang Zine Kertas"
+          ? "Ganti ke mode terang Zine Senja"
           : "Ganti ke mode gelap Tembok Venue"
       }
       className="inline-flex min-h-[44px] items-center gap-2 border border-border bg-surface px-3 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-ink transition-colors hover:bg-surface-alt active:translate-y-[1px]"
