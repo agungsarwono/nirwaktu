@@ -7,7 +7,7 @@ export default function HomePage() {
     <div className="w-full">
       {/* Screen 1: Editorial Hero Header + Full-Bleed Horizontal Poster Slider */}
       <section aria-label="Pembuka NIRWAKTU" className="space-y-6 pb-8">
-        <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 sm:pt-10">
+        <div className="mx-auto max-w-7xl px-4 pt-7 sm:px-6 sm:pt-10">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
             <div className="lg:col-span-7 min-w-0 space-y-3">
               <p className="font-mono text-xs font-semibold uppercase tracking-widest text-accent">
@@ -28,20 +28,20 @@ export default function HomePage() {
               <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3">
                 <Link
                   href="/bilik-cetak"
-                  className="inline-flex min-h-[48px] items-center justify-center border-2 border-border bg-accent-bg px-6 py-3 font-display text-sm font-extrabold uppercase tracking-wider text-accent-ink transition-transform hover:-translate-y-0.5 active:translate-y-0"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-border-strong bg-accent-bg px-6 py-3 font-display text-sm font-extrabold uppercase tracking-wider text-accent-ink jewel-case transition-transform hover:-translate-y-0.5 active:translate-y-0"
                 >
                   Masuk Bilik Cetak
                 </Link>
                 <a
                   href="#ruang-nirwaktu"
-                  className="inline-flex min-h-[48px] items-center justify-center border-2 border-border bg-sky px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider text-sky-ink transition-transform hover:-translate-y-0.5 active:translate-y-0"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-border bg-surface px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider text-ink jewel-case transition-colors hover:bg-surface-alt"
                 >
                   Gulir ke Daftar Ruang
                 </a>
               </div>
               <div
                 aria-hidden="true"
-                className="grid grid-cols-4 h-2 border border-border max-w-xs"
+                className="grid grid-cols-4 h-2 overflow-hidden rounded-full border border-border max-w-xs"
               >
                 <span className="bg-[#73A5CA]" />
                 <span className="bg-[#FFE9A9]" />
@@ -61,15 +61,15 @@ export default function HomePage() {
         <section
           id="ruang-nirwaktu"
           aria-labelledby="ruang-01-heading"
-          className="scroll-mt-20 space-y-6"
+          className="scroll-mt-24 space-y-6"
         >
-          <div className="border-2 border-border bg-surface p-6 sm:p-10">
+          <div className="rounded-2xl border border-border bg-surface p-6 sm:p-10 jewel-case">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
               {/* Layered Visual Preview of Strip + Bento + Karcis */}
-              <div className="lg:col-span-6 border border-border bg-surface-alt p-4 sm:p-6">
+              <div className="lg:col-span-6 rounded-xl border border-border bg-surface-alt p-4 sm:p-6">
                 <div className="grid grid-cols-12 gap-3 items-end">
                   {/* 4-Strip */}
-                  <div className="col-span-5 border-2 border-[#121212] bg-[#FFF8E7] p-2 text-[#121212]">
+                  <div className="col-span-5 rounded-md border border-[#121212]/70 bg-[#FFF8E7] p-2 text-[#121212] shadow-sm">
                     <div className="mb-1.5 flex items-center justify-between font-mono text-[9px] font-bold">
                       <span>4-STRIP</span>
                       <span>01A</span>
@@ -79,13 +79,13 @@ export default function HomePage() {
                         (tone, idx) => (
                           <div
                             key={tone}
-                            className="h-9 border border-[#121212] flex items-center justify-between px-2"
+                            className="h-9 border border-[#121212]/70 flex items-center justify-between px-2"
                             style={{ backgroundColor: tone }}
                           >
                             <span className="font-mono text-[9px] font-bold">
                               0{idx + 1}A
                             </span>
-                            <span className="h-2 w-2 border border-[#121212] bg-[#FFF8E7]" />
+                            <span className="h-2 w-2 border border-[#121212]/70 bg-[#FFF8E7]" />
                           </div>
                         ),
                       )}
@@ -94,23 +94,23 @@ export default function HomePage() {
 
                   {/* Bento + Karcis stack */}
                   <div className="col-span-7 space-y-3">
-                    <div className="border-2 border-[#121212] bg-[#FFE9A9] p-2.5 text-[#121212]">
+                    <div className="rounded-md border border-[#121212]/70 bg-[#FFE9A9] p-2.5 text-[#121212] shadow-sm">
                       <div className="mb-1.5 flex items-center justify-between font-mono text-[9px] font-bold">
                         <span>BENTO GRID</span>
                         <span>ASIMETRIS</span>
                       </div>
                       <div className="grid grid-cols-3 gap-1.5">
-                        <div className="col-span-2 h-20 border border-[#121212] bg-[#73A5CA] p-1.5 font-mono text-[9px] font-bold">
+                        <div className="col-span-2 h-20 border border-[#121212]/70 bg-[#73A5CA] p-1.5 font-mono text-[9px] font-bold">
                           UTAMA
                         </div>
                         <div className="col-span-1 flex flex-col gap-1.5">
-                          <div className="flex-1 border border-[#121212] bg-[#FF933E]" />
-                          <div className="flex-1 border border-[#121212] bg-[#FFCB56]" />
+                          <div className="flex-1 border border-[#121212]/70 bg-[#FF933E]" />
+                          <div className="flex-1 border border-[#121212]/70 bg-[#FFCB56]" />
                         </div>
                       </div>
                     </div>
 
-                    <div className="border-2 border-[#121212] bg-[#FFCB56] p-2.5 text-[#121212] flex items-center justify-between">
+                    <div className="rounded-md border border-[#121212]/70 bg-[#FFCB56] p-2.5 text-[#121212] shadow-sm flex items-center justify-between">
                       <div>
                         <p className="font-display text-xs font-black uppercase">
                           3-STRIP KARCIS
@@ -119,7 +119,7 @@ export default function HomePage() {
                           Sobekan tiket &amp; barcode
                         </p>
                       </div>
-                      <span className="border border-[#121212] bg-[#FFF8E7] px-2 py-0.5 font-mono text-[9px] font-bold">
+                      <span className="rounded border border-[#121212]/70 bg-[#FFF8E7] px-2 py-0.5 font-mono text-[9px] font-bold">
                         GIG PASS
                       </span>
                     </div>
@@ -130,7 +130,7 @@ export default function HomePage() {
               {/* Copy & Direct CTA */}
               <div className="lg:col-span-6 space-y-4">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="border border-border bg-highlight px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-highlight-ink">
+                  <span className="rounded-md border border-border-strong bg-highlight px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-highlight-ink">
                     01 / Siap Dipakai
                   </span>
                   <span className="font-mono text-xs uppercase text-muted">
@@ -159,7 +159,7 @@ export default function HomePage() {
                 <div className="pt-2">
                   <Link
                     href="/bilik-cetak"
-                    className="inline-flex min-h-[48px] items-center justify-center border-2 border-border bg-accent-bg px-6 py-3 font-display text-sm font-extrabold uppercase tracking-wider text-accent-ink transition-transform hover:-translate-y-0.5"
+                    className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-border-strong bg-accent-bg px-6 py-3 font-display text-sm font-extrabold uppercase tracking-wider text-accent-ink jewel-case transition-transform hover:-translate-y-0.5"
                   >
                     Buka Bilik Cetak
                   </Link>
@@ -186,7 +186,7 @@ export default function HomePage() {
                   <Link
                     key={edition.id}
                     href={`/bilik-cetak?edisi=${edition.id}`}
-                    className="group flex min-h-[44px] flex-col justify-between border border-border bg-surface p-4 transition-colors hover:bg-surface-alt"
+                    className="group flex min-h-[44px] flex-col justify-between rounded-xl border border-border bg-surface p-4 jewel-case transition-all hover:border-border-strong hover:bg-surface-alt/60"
                   >
                     <div className="space-y-1.5">
                       <div className="flex items-center justify-between gap-2">
@@ -197,7 +197,7 @@ export default function HomePage() {
                           {edition.papers.map((paper) => (
                             <span
                               key={paper.id}
-                              className="h-3.5 w-3.5 border border-border"
+                              className="h-3.5 w-3.5 rounded-sm border border-border-strong"
                               style={{ backgroundColor: paper.bg }}
                               title={paper.name}
                             />
@@ -227,12 +227,12 @@ export default function HomePage() {
         {/* Scroll-Down Section 02: 02. SISI B */}
         <section
           aria-labelledby="ruang-02-heading"
-          className="border-2 border-border bg-surface-alt p-6 sm:p-10"
+          className="rounded-2xl border border-border bg-surface-alt p-6 sm:p-10 jewel-case"
         >
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7 space-y-4">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="border border-border bg-surface px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-ink">
+                <span className="rounded-md border border-border bg-surface px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-ink">
                   02 / Segera Hadir (Fase 2)
                 </span>
                 <span className="font-mono text-xs uppercase text-muted">
@@ -254,7 +254,7 @@ export default function HomePage() {
               <div className="pt-2">
                 <Link
                   href="/sisi-b"
-                  className="inline-flex min-h-[48px] items-center justify-center border-2 border-border bg-surface px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider text-ink hover:bg-highlight hover:text-highlight-ink"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-border-strong bg-surface px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider text-ink transition-colors hover:bg-highlight hover:text-highlight-ink"
                 >
                   Lihat Rencana Sisi B
                 </Link>
@@ -262,25 +262,25 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-5 flex justify-center">
-              <div className="w-full max-w-[270px] border-2 border-[#121212] bg-[#121418] p-4 text-[#FFF6DF]">
+              <div className="w-full max-w-[270px] rounded-xl border border-white/15 bg-[#121418] p-4 text-[#FFF6DF] shadow-xl">
                 <div className="mb-3 flex items-center justify-between font-mono text-[10px] text-[#FFE9A9]">
                   <span>SISI B / 90 MENIT</span>
                   <span>9:16 STORY</span>
                 </div>
-                <div className="border border-[#FFE9A9] bg-[#1A1D23] p-3 space-y-3">
+                <div className="rounded-lg border border-[#FFE9A9]/40 bg-[#1A1D23] p-3 space-y-3">
                   <div className="flex items-center gap-3">
-                    <div className="h-14 w-14 shrink-0 border border-[#FFE9A9] bg-[#FF933E] flex items-center justify-center">
+                    <div className="h-14 w-14 shrink-0 rounded-md border border-[#FFE9A9]/60 bg-[#FF933E] flex items-center justify-center">
                       <svg viewBox="0 0 40 40" className="h-9 w-9" aria-hidden="true">
                         <circle cx="20" cy="20" r="14" fill="#121212" />
                         <circle cx="20" cy="20" r="4.5" fill="#FFCB56" />
                       </svg>
                     </div>
                     <div className="min-w-0 flex-1 space-y-1.5">
-                      <div className="h-3 w-4/5 bg-[#FFF6DF]" />
-                      <div className="h-2.5 w-1/2 bg-[#73A5CA]" />
+                      <div className="h-3 w-4/5 rounded-sm bg-[#FFF6DF]" />
+                      <div className="h-2.5 w-1/2 rounded-sm bg-[#73A5CA]" />
                     </div>
                   </div>
-                  <div className="h-1.5 w-full bg-[#232832]">
+                  <div className="h-1.5 w-full rounded-full bg-[#232832] overflow-hidden">
                     <div className="h-full w-3/5 bg-[#FFCB56]" />
                   </div>
                 </div>
@@ -307,13 +307,13 @@ export default function HomePage() {
         {/* Scroll-Down Section 03: 03. IDENTITAS */}
         <section
           aria-labelledby="ruang-03-heading"
-          className="border-2 border-border bg-surface p-6 sm:p-10"
+          className="rounded-2xl border border-border bg-surface p-6 sm:p-10 jewel-case"
         >
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-5 order-2 lg:order-1">
-              <div className="border-2 border-[#121212] bg-[#73A5CA] p-4 sm:p-5">
-                <div className="border-2 border-dashed border-[#121212] bg-[#FFE9A9] p-4 text-[#121212] space-y-3">
-                  <div className="flex items-center justify-between border-b border-[#121212] pb-1.5">
+              <div className="rounded-xl border border-border bg-[#73A5CA]/40 p-4 sm:p-5">
+                <div className="rounded-md border border-dashed border-[#121212]/70 bg-[#FFE9A9] p-4 text-[#121212] space-y-3 shadow-sm">
+                  <div className="flex items-center justify-between border-b border-[#121212]/40 pb-1.5">
                     <span className="font-mono text-[10px] font-bold uppercase">
                       PASPOR NIRWAKTU
                     </span>
@@ -322,19 +322,19 @@ export default function HomePage() {
                     </span>
                   </div>
                   <div className="grid grid-cols-12 gap-3 items-center">
-                    <div className="col-span-5 aspect-[3/4] border-2 border-[#121212] bg-[#FFF8E7] flex items-center justify-center font-mono text-[10px]">
+                    <div className="col-span-5 aspect-[3/4] rounded-sm border border-[#121212]/70 bg-[#FFF8E7] flex items-center justify-center font-mono text-[10px]">
                       PAS FOTO
                     </div>
                     <div className="col-span-7 space-y-2.5 font-mono text-[10px]">
                       <div>
                         <span className="block text-[9px] uppercase">Diterbitkan untuk</span>
-                        <div className="mt-1 h-3 border-b border-dotted border-[#121212]" />
+                        <div className="mt-1 h-3 border-b border-dotted border-[#121212]/60" />
                       </div>
                       <div>
                         <span className="block text-[9px] uppercase">Kota &amp; Tanggal</span>
-                        <div className="mt-1 h-3 border-b border-dotted border-[#121212]" />
+                        <div className="mt-1 h-3 border-b border-dotted border-[#121212]/60" />
                       </div>
-                      <span className="inline-block border border-[#121212] bg-[#FF933E] px-2 py-0.5 text-[9px] font-bold -rotate-3">
+                      <span className="inline-block rounded-sm border border-[#121212]/80 bg-[#FF933E] px-2 py-0.5 text-[9px] font-bold -rotate-3">
                         ALL ACCESS PASS
                       </span>
                     </div>
@@ -345,7 +345,7 @@ export default function HomePage() {
 
             <div className="lg:col-span-7 order-1 lg:order-2 space-y-4">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="border border-border bg-sky px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-sky-ink">
+                <span className="rounded-md border border-border-strong bg-sky px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-sky-ink">
                   03 / Segera Hadir (Fase 3)
                 </span>
                 <span className="font-mono text-xs uppercase text-muted">
@@ -367,7 +367,7 @@ export default function HomePage() {
               <div className="pt-2">
                 <Link
                   href="/identitas"
-                  className="inline-flex min-h-[48px] items-center justify-center border-2 border-border bg-sky px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider text-sky-ink hover:bg-highlight hover:text-highlight-ink"
+                  className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-border-strong bg-sky px-5 py-3 font-mono text-xs font-bold uppercase tracking-wider text-sky-ink transition-colors hover:bg-highlight hover:text-highlight-ink"
                 >
                   Lihat Rencana Identitas
                 </Link>

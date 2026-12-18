@@ -675,9 +675,9 @@ export function BilikCetakWorkspace() {
             type="button"
             onClick={() => setSourceMode("camera")}
             aria-pressed={sourceMode === "camera"}
-            className={`inline-flex min-h-[44px] items-center gap-2 border px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wide ${
+            className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wide transition-colors ${
               sourceMode === "camera"
-                ? "border-border bg-highlight text-highlight-ink"
+                ? "border-border-strong bg-highlight text-highlight-ink"
                 : "border-border bg-surface text-ink hover:bg-surface-alt"
             }`}
           >
@@ -692,9 +692,9 @@ export function BilikCetakWorkspace() {
               setSourceMode("upload");
             }}
             aria-pressed={sourceMode === "upload"}
-            className={`inline-flex min-h-[44px] items-center gap-2 border px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wide ${
+            className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl border px-3.5 py-2 font-mono text-xs font-bold uppercase tracking-wide transition-colors ${
               sourceMode === "upload"
-                ? "border-border bg-highlight text-highlight-ink"
+                ? "border-border-strong bg-highlight text-highlight-ink"
                 : "border-border bg-surface text-ink hover:bg-surface-alt"
             }`}
           >
@@ -709,10 +709,10 @@ export function BilikCetakWorkspace() {
         {/* LEFT COLUMN (60%): Preview Stage */}
         <section
           aria-label="Pratinjau hasil cetak"
-          className="lg:col-span-7 space-y-3 lg:sticky lg:top-20"
+          className="lg:col-span-7 space-y-3 lg:sticky lg:top-24"
         >
           {/* Layout Toolbar */}
-          <div className="flex flex-wrap items-center justify-between gap-2 border border-border bg-surface p-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface p-2 jewel-case">
             <div
               role="group"
               aria-label="Pilih format layout strip"
@@ -726,10 +726,10 @@ export function BilikCetakWorkspace() {
                     type="button"
                     onClick={() => handleLayoutChange(opt.id)}
                     aria-pressed={active}
-                    className={`min-h-[44px] border px-3 py-1.5 font-mono text-xs font-bold uppercase ${
+                    className={`min-h-[44px] rounded-lg border px-3 py-1.5 font-mono text-xs font-bold uppercase transition-colors ${
                       active
-                        ? "border-border bg-ink text-bg"
-                        : "border-border-subtle bg-bg text-ink hover:border-border"
+                        ? "border-border-strong bg-ink text-bg"
+                        : "border-border-subtle bg-bg text-ink hover:border-border-strong"
                     }`}
                   >
                     {opt.short}
@@ -745,7 +745,7 @@ export function BilikCetakWorkspace() {
                 setSelectedSlotIdx(0);
               }}
               disabled={filledCount === 0}
-              className="inline-flex min-h-[44px] items-center gap-1.5 border border-border px-3 py-1.5 font-mono text-xs font-bold uppercase text-accent disabled:opacity-40 hover:bg-surface-alt"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-border px-3 py-1.5 font-mono text-xs font-bold uppercase text-accent disabled:opacity-40 hover:bg-surface-alt"
             >
               <RefreshIcon className="w-4 h-4" />
               <span>Ulang Semua</span>
@@ -753,11 +753,11 @@ export function BilikCetakWorkspace() {
           </div>
 
           {/* Cutting Mat Worktable */}
-          <div className="cutting-mat relative flex min-h-[380px] sm:min-h-[520px] flex-col items-center justify-center border-2 border-border p-4 sm:p-6">
+          <div className="cutting-mat relative flex min-h-[380px] sm:min-h-[520px] flex-col items-center justify-center rounded-2xl border border-border p-4 sm:p-6 jewel-case">
             {flashActive && (
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 z-30 bg-white/80"
+                className="pointer-events-none absolute inset-0 z-30 rounded-2xl bg-white/80"
               />
             )}
 
@@ -771,7 +771,7 @@ export function BilikCetakWorkspace() {
                 onPointerMove={handleCanvasPointerMove}
                 onPointerUp={handleCanvasPointerUp}
                 aria-label="Kanvas pratinjau strip photobooth NIRWAKTU. Klik dan seret stiker untuk memindahkan posisi."
-                className="max-h-[62vh] lg:max-h-[70vh] w-auto max-w-full border border-border shadow-[0_12px_30px_rgba(0,0,0,0.22)] touch-none"
+                className="max-h-[62vh] lg:max-h-[70vh] w-auto max-w-full border border-border-strong shadow-[0_14px_34px_rgba(0,0,0,0.22)] touch-none"
                 style={{
                   aspectRatio: `${geom.width} / ${geom.height}`,
                 }}
@@ -779,7 +779,7 @@ export function BilikCetakWorkspace() {
             </div>
 
             {state.stickers.length > 0 && (
-              <p className="mt-3 bg-surface px-2.5 py-1 border border-border font-mono text-[11px] text-muted">
+              <p className="mt-3 rounded-lg border border-border bg-surface px-3 py-1 font-mono text-[11px] text-muted">
                 Seret stiker langsung di atas preview untuk menggeser posisinya.
               </p>
             )}
@@ -789,7 +789,7 @@ export function BilikCetakWorkspace() {
         {/* RIGHT COLUMN (40%): Customization Sidebar */}
         <section
           aria-label="Panel pengaturan Bilik Cetak"
-          className="lg:col-span-5 border-2 border-border bg-surface"
+          className="lg:col-span-5 overflow-hidden rounded-2xl border border-border bg-surface jewel-case"
         >
           {/* Mobile 4-Tab Switcher (<1024px) */}
           <div
@@ -844,14 +844,14 @@ export function BilikCetakWorkspace() {
               {sourceMode === "camera" ? (
                 <div className="space-y-3">
                   {cameraStatus === "idle" && (
-                    <div className="border border-dashed border-border bg-bg p-4 text-center space-y-3">
+                    <div className="rounded-xl border border-dashed border-border-strong bg-bg p-4 text-center space-y-3">
                       <p className="text-sm text-muted">
                         Aktifkan kamera untuk mulai jepret langsung, atau beralih ke Upload Galeri.
                       </p>
                       <button
                         type="button"
                         onClick={startCamera}
-                        className="inline-flex min-h-[44px] items-center gap-2 border-2 border-border bg-accent-bg px-4 py-2 font-display text-xs font-extrabold uppercase tracking-wider text-accent-ink"
+                        className="inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-border-strong bg-accent-bg px-4 py-2 font-display text-xs font-extrabold uppercase tracking-wider text-accent-ink"
                       >
                         <CameraIcon className="w-4 h-4" />
                         <span>Aktifkan Kamera</span>
@@ -862,7 +862,7 @@ export function BilikCetakWorkspace() {
                   {cameraStatus === "loading" && (
                     <div
                       role="status"
-                      className="border border-border bg-bg p-6 text-center font-mono text-xs text-muted"
+                      className="rounded-xl border border-border bg-bg p-6 text-center font-mono text-xs text-muted"
                     >
                       Menyiapkan kamera...
                     </div>
@@ -871,7 +871,7 @@ export function BilikCetakWorkspace() {
                   {cameraStatus === "error" && (
                     <div
                       role="alert"
-                      className="border border-accent bg-bg p-4 space-y-3"
+                      className="rounded-xl border border-accent bg-bg p-4 space-y-3"
                     >
                       <p className="text-sm font-semibold text-accent">
                         Kamera tidak tersedia
@@ -883,14 +883,14 @@ export function BilikCetakWorkspace() {
                         <button
                           type="button"
                           onClick={startCamera}
-                          className="min-h-[44px] border border-border bg-surface px-3 py-2 font-mono text-xs font-bold text-ink hover:bg-surface-alt"
+                          className="min-h-[44px] rounded-lg border border-border bg-surface px-3 py-2 font-mono text-xs font-bold text-ink hover:bg-surface-alt"
                         >
                           Coba Lagi
                         </button>
                         <button
                           type="button"
                           onClick={() => setSourceMode("upload")}
-                          className="min-h-[44px] border border-border bg-highlight px-3 py-2 font-mono text-xs font-bold text-highlight-ink"
+                          className="min-h-[44px] rounded-lg border border-border-strong bg-highlight px-3 py-2 font-mono text-xs font-bold text-highlight-ink"
                         >
                           Pakai Upload Galeri
                         </button>
@@ -900,7 +900,7 @@ export function BilikCetakWorkspace() {
 
                   {cameraStatus === "ready" && (
                     <div className="space-y-3">
-                      <div className="relative overflow-hidden border-2 border-border bg-black">
+                      <div className="relative overflow-hidden rounded-xl border border-border-strong bg-black">
                         <video
                           ref={videoRef}
                           autoPlay
@@ -927,7 +927,7 @@ export function BilikCetakWorkspace() {
                           type="button"
                           onClick={handleAutoSession}
                           disabled={isAutoShooting}
-                          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 border-2 border-border bg-accent-bg px-3 py-2 font-display text-xs font-extrabold uppercase tracking-wider text-accent-ink disabled:opacity-50"
+                          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-border-strong bg-accent-bg px-3 py-2 font-display text-xs font-extrabold uppercase tracking-wider text-accent-ink disabled:opacity-50"
                         >
                           <CameraIcon className="w-4 h-4" />
                           <span>
@@ -943,7 +943,7 @@ export function BilikCetakWorkspace() {
                             handleCaptureSingleSlot(selectedSlotIdx)
                           }
                           disabled={isAutoShooting}
-                          className="min-h-[44px] border border-border bg-bg px-3 py-2 font-mono text-xs font-bold text-ink hover:bg-surface-alt disabled:opacity-50"
+                          className="min-h-[44px] rounded-xl border border-border bg-bg px-3 py-2 font-mono text-xs font-bold text-ink hover:bg-surface-alt disabled:opacity-50"
                         >
                           Jepret Slot {geom.slots[selectedSlotIdx]?.code}
                         </button>
@@ -961,9 +961,9 @@ export function BilikCetakWorkspace() {
                               type="button"
                               onClick={() => setCountdownSec(sec)}
                               aria-pressed={countdownSec === sec}
-                              className={`min-h-[44px] border px-2.5 py-1 font-mono text-xs font-bold ${
+                              className={`min-h-[44px] rounded-lg border px-2.5 py-1 font-mono text-xs font-bold ${
                                 countdownSec === sec
-                                  ? "border-border bg-ink text-bg"
+                                  ? "border-border-strong bg-ink text-bg"
                                   : "border-border-subtle bg-bg text-ink"
                               }`}
                             >
@@ -978,9 +978,9 @@ export function BilikCetakWorkspace() {
                             onClick={() => setMirrorCamera((v) => !v)}
                             aria-pressed={mirrorCamera}
                             aria-label="Balik cermin kamera"
-                            className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center border ${
+                            className={`inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border ${
                               mirrorCamera
-                                ? "border-border bg-highlight text-highlight-ink"
+                                ? "border-border-strong bg-highlight text-highlight-ink"
                                 : "border-border-subtle bg-bg text-ink"
                             }`}
                           >
@@ -996,7 +996,7 @@ export function BilikCetakWorkspace() {
                                 ? "Matikan suara shutter"
                                 : "Nyalakan suara shutter"
                             }
-                            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-border-subtle bg-bg text-ink"
+                            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-border-subtle bg-bg text-ink"
                           >
                             {soundEnabled ? <VolumeOnIcon /> : <VolumeOffIcon />}
                           </button>
@@ -1004,7 +1004,7 @@ export function BilikCetakWorkspace() {
                           <button
                             type="button"
                             onClick={stopCamera}
-                            className="min-h-[44px] border border-border-subtle bg-bg px-2.5 py-1 font-mono text-xs text-muted hover:text-ink"
+                            className="min-h-[44px] rounded-lg border border-border-subtle bg-bg px-2.5 py-1 font-mono text-xs text-muted hover:text-ink"
                           >
                             Tutup
                           </button>
@@ -1014,14 +1014,14 @@ export function BilikCetakWorkspace() {
                   )}
                 </div>
               ) : (
-                <div className="border border-dashed border-border bg-bg p-4 space-y-3">
+                <div className="rounded-xl border border-dashed border-border-strong bg-bg p-4 space-y-3">
                   <p className="text-sm text-muted">
                     Pilih satu atau beberapa foto sekaligus dari galeri untuk mengisi slot strip.
                   </p>
                   <button
                     type="button"
                     onClick={() => multiUploadInputRef.current?.click()}
-                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 border-2 border-border bg-accent-bg px-4 py-2 font-display text-xs font-extrabold uppercase tracking-wider text-accent-ink"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-border-strong bg-accent-bg px-4 py-2 font-display text-xs font-extrabold uppercase tracking-wider text-accent-ink"
                   >
                     <UploadIcon className="w-4 h-4" />
                     <span>Pilih Foto dari Galeri</span>
@@ -1044,10 +1044,10 @@ export function BilikCetakWorkspace() {
                         type="button"
                         onClick={() => setSelectedSlotIdx(idx)}
                         aria-pressed={isSelected}
-                        className={`min-h-[44px] border px-2.5 py-2 text-left font-mono text-xs ${
+                        className={`min-h-[44px] rounded-lg border px-2.5 py-2 text-left font-mono text-xs transition-colors ${
                           isSelected
-                            ? "border-2 border-border bg-highlight text-highlight-ink font-bold"
-                            : "border-border-subtle bg-bg text-ink hover:border-border"
+                            ? "border-border-strong bg-highlight text-highlight-ink font-bold"
+                            : "border-border bg-bg text-ink hover:border-border-strong"
                         }`}
                       >
                         <div className="flex items-center justify-between">
@@ -1067,7 +1067,7 @@ export function BilikCetakWorkspace() {
                       uploadTargetIdxRef.current = selectedSlotIdx;
                       singleUploadInputRef.current?.click();
                     }}
-                    className="min-h-[44px] border border-border bg-bg px-3 py-1.5 font-mono text-xs font-bold text-ink hover:bg-surface-alt"
+                    className="min-h-[44px] rounded-lg border border-border bg-bg px-3 py-1.5 font-mono text-xs font-bold text-ink hover:bg-surface-alt"
                   >
                     {selectedSlot
                       ? `Ganti Slot ${geom.slots[selectedSlotIdx]?.code}`
@@ -1079,7 +1079,7 @@ export function BilikCetakWorkspace() {
                       type="button"
                       onClick={() => handleCaptureSingleSlot(selectedSlotIdx)}
                       disabled={isAutoShooting}
-                      className="min-h-[44px] border border-border bg-bg px-3 py-1.5 font-mono text-xs font-bold text-ink hover:bg-surface-alt disabled:opacity-50"
+                      className="min-h-[44px] rounded-lg border border-border bg-bg px-3 py-1.5 font-mono text-xs font-bold text-ink hover:bg-surface-alt disabled:opacity-50"
                     >
                       Retake {geom.slots[selectedSlotIdx]?.code}
                     </button>
@@ -1090,7 +1090,7 @@ export function BilikCetakWorkspace() {
                       type="button"
                       onClick={() => clearSlot(selectedSlotIdx)}
                       aria-label={`Hapus foto di slot ${geom.slots[selectedSlotIdx]?.code}`}
-                      className="inline-flex min-h-[44px] items-center gap-1 border border-border-subtle bg-bg px-3 py-1.5 font-mono text-xs font-bold text-accent hover:border-border"
+                      className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-border-subtle bg-bg px-3 py-1.5 font-mono text-xs font-bold text-accent hover:border-border-strong"
                     >
                       <TrashIcon className="w-3.5 h-3.5" />
                       <span>Hapus</span>
@@ -1100,7 +1100,7 @@ export function BilikCetakWorkspace() {
 
                 {/* Crop/Pan Adjustments for Selected Slot */}
                 {selectedSlot && (
-                  <div className="grid gap-2.5 border border-border-subtle bg-bg p-3 sm:grid-cols-3">
+                  <div className="grid gap-2.5 rounded-xl border border-border bg-bg p-3 sm:grid-cols-3">
                     <div>
                       <label
                         htmlFor="slot-zoom"
@@ -1203,10 +1203,10 @@ export function BilikCetakWorkspace() {
                         }))
                       }
                       aria-pressed={active}
-                      className={`min-h-[56px] border p-2.5 text-left transition-colors ${
+                      className={`min-h-[56px] rounded-xl border p-2.5 text-left transition-colors ${
                         active
-                          ? "border-2 border-border bg-highlight text-highlight-ink"
-                          : "border-border-subtle bg-bg text-ink hover:border-border"
+                          ? "border-border-strong bg-highlight text-highlight-ink"
+                          : "border-border bg-bg text-ink hover:border-border-strong"
                       }`}
                     >
                       <div className="flex items-center justify-between">
@@ -1215,7 +1215,7 @@ export function BilikCetakWorkspace() {
                         </span>
                         <span
                           aria-hidden="true"
-                          className="h-3.5 w-3.5 border border-border"
+                          className="h-3.5 w-3.5 rounded-sm border border-border-strong"
                           style={{ backgroundColor: swatch.bg }}
                         />
                       </div>
@@ -1250,15 +1250,15 @@ export function BilikCetakWorkspace() {
                           setState((prev) => ({ ...prev, paperIndex: idx }))
                         }
                         aria-pressed={active}
-                        className={`inline-flex min-h-[44px] items-center gap-2 border px-3 py-1.5 font-mono text-xs ${
+                        className={`inline-flex min-h-[44px] items-center gap-2 rounded-lg border px-3 py-1.5 font-mono text-xs transition-colors ${
                           active
-                            ? "border-2 border-border bg-surface-alt font-bold text-ink"
-                            : "border-border-subtle bg-bg text-ink hover:border-border"
+                            ? "border-border-strong bg-surface-alt font-bold text-ink"
+                            : "border-border bg-bg text-ink hover:border-border-strong"
                         }`}
                       >
                         <span
                           aria-hidden="true"
-                          className="h-4 w-4 border border-border"
+                          className="h-4 w-4 rounded-sm border border-border-strong"
                           style={{ backgroundColor: paper.bg }}
                         />
                         <span>{paper.name}</span>
@@ -1303,10 +1303,10 @@ export function BilikCetakWorkspace() {
                           }))
                         }
                         aria-pressed={active}
-                        className={`min-h-[44px] border px-2.5 py-1.5 text-left font-mono text-xs ${
+                        className={`min-h-[44px] rounded-lg border px-2.5 py-1.5 text-left font-mono text-xs transition-colors ${
                           active
-                            ? "border-border bg-ink text-bg font-bold"
-                            : "border-border-subtle bg-bg text-ink hover:border-border"
+                            ? "border-border-strong bg-ink text-bg font-bold"
+                            : "border-border bg-bg text-ink hover:border-border-strong"
                         }`}
                       >
                         {flt.name}
@@ -1328,10 +1328,10 @@ export function BilikCetakWorkspace() {
                       setState((prev) => ({ ...prev, texture: "none" }))
                     }
                     aria-pressed={state.texture === "none"}
-                    className={`min-h-[36px] border px-2.5 py-1 font-mono text-[11px] ${
+                    className={`min-h-[36px] rounded-lg border px-2.5 py-1 font-mono text-[11px] ${
                       state.texture === "none"
-                        ? "border-border bg-ink text-bg font-bold"
-                        : "border-border-subtle bg-bg text-muted hover:text-ink"
+                        ? "border-border-strong bg-ink text-bg font-bold"
+                        : "border-border bg-bg text-muted hover:text-ink"
                     }`}
                   >
                     Tanpa Tekstur
@@ -1348,10 +1348,10 @@ export function BilikCetakWorkspace() {
                         type="button"
                         onClick={() => handleSelectTexture(spec.id)}
                         aria-pressed={active}
-                        className={`group flex flex-col border text-left transition-colors ${
+                        className={`group flex flex-col overflow-hidden rounded-xl border text-left transition-colors ${
                           active
-                            ? "border-2 border-border bg-highlight text-highlight-ink"
-                            : "border-border-subtle bg-bg text-ink hover:border-border"
+                            ? "border-border-strong bg-highlight text-highlight-ink"
+                            : "border-border bg-bg text-ink hover:border-border-strong"
                         }`}
                       >
                         <div className="h-20 w-full overflow-hidden border-b border-border-subtle bg-surface-alt">
@@ -1388,7 +1388,7 @@ export function BilikCetakWorkspace() {
 
               {/* Intensity + Scope Toggle */}
               {state.texture !== "none" && (
-                <div className="space-y-3 border border-border-subtle bg-bg p-3">
+                <div className="space-y-3 rounded-xl border border-border bg-bg p-3">
                   <div>
                     <div className="flex items-center justify-between">
                       <label
@@ -1444,10 +1444,10 @@ export function BilikCetakWorkspace() {
                               }))
                             }
                             aria-pressed={active}
-                            className={`min-h-[44px] border px-2 py-1.5 font-mono text-xs font-bold ${
+                            className={`min-h-[44px] rounded-lg border px-2 py-1.5 font-mono text-xs font-bold ${
                               active
-                                ? "border-border bg-ink text-bg"
-                                : "border-border-subtle bg-surface text-ink"
+                                ? "border-border-strong bg-ink text-bg"
+                                : "border-border bg-surface text-ink"
                             }`}
                           >
                             {opt.label}
@@ -1462,7 +1462,7 @@ export function BilikCetakWorkspace() {
               {/* 90s Date Stamp Toggle */}
               <label
                 htmlFor="toggle-datestamp"
-                className="flex min-h-[44px] items-center justify-between gap-3 border border-border-subtle bg-bg px-3 py-2"
+                className="flex min-h-[44px] items-center justify-between gap-3 rounded-xl border border-border bg-bg px-3 py-2"
               >
                 <span className="font-mono text-xs font-semibold text-ink">
                   Timestamp Kamera 90an (&apos;26 12 13)
@@ -1504,7 +1504,7 @@ export function BilikCetakWorkspace() {
                     key={item.kind}
                     type="button"
                     onClick={() => addSticker(item.kind)}
-                    className="min-h-[44px] border border-border bg-bg px-2.5 py-1.5 font-mono text-xs font-bold text-ink hover:bg-surface-alt active:translate-y-[1px]"
+                    className="min-h-[44px] rounded-lg border border-border bg-bg px-2.5 py-1.5 font-mono text-xs font-bold text-ink hover:bg-surface-alt active:translate-y-[1px]"
                   >
                     + {item.name}
                   </button>
@@ -1514,7 +1514,7 @@ export function BilikCetakWorkspace() {
               {/* Custom Dymo Label Maker */}
               <form
                 onSubmit={handleAddDymo}
-                className="space-y-1.5 border border-border-subtle bg-bg p-3"
+                className="space-y-1.5 rounded-xl border border-border bg-bg p-3"
               >
                 <label
                   htmlFor="dymo-input"
@@ -1530,12 +1530,12 @@ export function BilikCetakWorkspace() {
                     value={dymoText}
                     onChange={(e) => setDymoText(e.target.value)}
                     placeholder="Contoh: DONGKER / BANDUNG"
-                    className="min-h-[44px] min-w-0 flex-1 border border-border bg-surface px-3 py-2 font-mono text-xs text-ink placeholder:text-muted"
+                    className="min-h-[44px] min-w-0 flex-1 rounded-lg border border-border bg-surface px-3 py-2 font-mono text-xs text-ink placeholder:text-muted"
                   />
                   <button
                     type="submit"
                     disabled={!dymoText.trim()}
-                    className="min-h-[44px] border border-border bg-ink px-3.5 py-2 font-mono text-xs font-bold uppercase text-bg disabled:opacity-40"
+                    className="min-h-[44px] rounded-lg border border-border-strong bg-ink px-3.5 py-2 font-mono text-xs font-bold uppercase text-bg disabled:opacity-40"
                   >
                     Tambah
                   </button>
@@ -1544,7 +1544,7 @@ export function BilikCetakWorkspace() {
 
               {/* Selected Sticker Controls (Keyboard Accessible!) */}
               {state.stickers.length > 0 && (
-                <div className="space-y-2.5 border border-border bg-bg p-3">
+                <div className="space-y-2.5 rounded-xl border border-border bg-bg p-3">
                   <div className="flex flex-wrap gap-1.5">
                     {state.stickers.map((stk) => {
                       const active = stk.id === selectedStickerId;
@@ -1554,10 +1554,10 @@ export function BilikCetakWorkspace() {
                           type="button"
                           onClick={() => setSelectedStickerId(stk.id)}
                           aria-pressed={active}
-                          className={`min-h-[36px] border px-2 py-1 font-mono text-[11px] ${
+                          className={`min-h-[36px] rounded-lg border px-2 py-1 font-mono text-[11px] ${
                             active
-                              ? "border-border bg-highlight text-highlight-ink font-bold"
-                              : "border-border-subtle bg-surface text-ink"
+                              ? "border-border-strong bg-highlight text-highlight-ink font-bold"
+                              : "border-border bg-surface text-ink"
                           }`}
                         >
                           {getStickerDisplayName(stk)}
@@ -1580,7 +1580,7 @@ export function BilikCetakWorkspace() {
                             })
                           }
                           aria-label="Perkecil stiker"
-                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-border bg-surface text-ink hover:bg-surface-alt"
+                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-border bg-surface text-ink hover:bg-surface-alt"
                         >
                           <MinusIcon />
                         </button>
@@ -1592,7 +1592,7 @@ export function BilikCetakWorkspace() {
                             })
                           }
                           aria-label="Perbesar stiker"
-                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-border bg-surface text-ink hover:bg-surface-alt"
+                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-border bg-surface text-ink hover:bg-surface-alt"
                         >
                           <PlusIcon />
                         </button>
@@ -1604,7 +1604,7 @@ export function BilikCetakWorkspace() {
                             })
                           }
                           aria-label="Putar stiker ke kiri"
-                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-border bg-surface text-ink hover:bg-surface-alt"
+                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-border bg-surface text-ink hover:bg-surface-alt"
                         >
                           <RotateCcwIcon />
                         </button>
@@ -1616,7 +1616,7 @@ export function BilikCetakWorkspace() {
                             })
                           }
                           aria-label="Putar stiker ke kanan"
-                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center border border-border bg-surface text-ink hover:bg-surface-alt"
+                          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-border bg-surface text-ink hover:bg-surface-alt"
                         >
                           <RotateCwIcon />
                         </button>
@@ -1624,7 +1624,7 @@ export function BilikCetakWorkspace() {
                           type="button"
                           onClick={removeSelectedSticker}
                           aria-label="Hapus stiker terpilih"
-                          className="inline-flex min-h-[44px] items-center gap-1 border border-border bg-surface px-3 py-2 font-mono text-xs font-bold text-accent hover:bg-surface-alt"
+                          className="inline-flex min-h-[44px] items-center gap-1 rounded-lg border border-border bg-surface px-3 py-2 font-mono text-xs font-bold text-accent hover:bg-surface-alt"
                         >
                           <TrashIcon className="w-3.5 h-3.5" />
                           <span>Hapus</span>
@@ -1643,7 +1643,7 @@ export function BilikCetakWorkspace() {
                               x: Math.max(0.04, selectedSticker.x - 0.04),
                             })
                           }
-                          className="min-h-[44px] min-w-[44px] border border-border-subtle bg-surface px-2 font-mono text-xs text-ink"
+                          className="min-h-[44px] min-w-[44px] rounded-lg border border-border bg-surface px-2 font-mono text-xs text-ink"
                         >
                           Kiri
                         </button>
@@ -1654,7 +1654,7 @@ export function BilikCetakWorkspace() {
                               x: Math.min(0.96, selectedSticker.x + 0.04),
                             })
                           }
-                          className="min-h-[44px] min-w-[44px] border border-border-subtle bg-surface px-2 font-mono text-xs text-ink"
+                          className="min-h-[44px] min-w-[44px] rounded-lg border border-border bg-surface px-2 font-mono text-xs text-ink"
                         >
                           Kanan
                         </button>
@@ -1665,7 +1665,7 @@ export function BilikCetakWorkspace() {
                               y: Math.max(0.04, selectedSticker.y - 0.04),
                             })
                           }
-                          className="min-h-[44px] min-w-[44px] border border-border-subtle bg-surface px-2 font-mono text-xs text-ink"
+                          className="min-h-[44px] min-w-[44px] rounded-lg border border-border bg-surface px-2 font-mono text-xs text-ink"
                         >
                           Atas
                         </button>
@@ -1676,7 +1676,7 @@ export function BilikCetakWorkspace() {
                               y: Math.min(0.96, selectedSticker.y + 0.04),
                             })
                           }
-                          className="min-h-[44px] min-w-[44px] border border-border-subtle bg-surface px-2 font-mono text-xs text-ink"
+                          className="min-h-[44px] min-w-[44px] rounded-lg border border-border bg-surface px-2 font-mono text-xs text-ink"
                         >
                           Bawah
                         </button>
@@ -1704,13 +1704,13 @@ export function BilikCetakWorkspace() {
                       setState((prev) => ({ ...prev, caption: e.target.value }))
                     }
                     placeholder="Contoh: Malam ini di panggung"
-                    className="mt-1.5 min-h-[44px] w-full border border-border bg-bg px-3 py-2 font-mono text-xs text-ink placeholder:text-muted"
+                    className="mt-1.5 min-h-[44px] w-full rounded-lg border border-border bg-bg px-3 py-2 font-mono text-xs text-ink placeholder:text-muted"
                   />
                 </div>
 
                 <label
                   htmlFor="toggle-footer-date"
-                  className="flex min-h-[44px] items-center justify-between gap-3 border border-border-subtle bg-bg px-3 py-2"
+                  className="flex min-h-[44px] items-center justify-between gap-3 rounded-xl border border-border bg-bg px-3 py-2"
                 >
                   <span className="font-mono text-xs font-semibold text-ink">
                     Tampilkan Tanggal di Footer
@@ -1732,8 +1732,8 @@ export function BilikCetakWorkspace() {
             </div>
           </div>
 
-          {/* Sticky Bottom Export Bar */}
-          <div className="sticky bottom-0 z-20 border-t-2 border-border bg-surface p-4 space-y-2">
+          {/* Sticky Bottom Export Bar (Frosted Glass Dock) */}
+          <div className="sticky bottom-0 z-20 border-t border-border bg-glass backdrop-blur-xl p-4 space-y-2">
             {filledCount === 0 && (
               <p className="font-mono text-[11px] text-muted">
                 Isi minimal 1 foto (dari Kamera atau Upload Galeri) untuk mencetak hasil.
@@ -1752,7 +1752,7 @@ export function BilikCetakWorkspace() {
                 type="button"
                 onClick={() => handleExport("strip")}
                 disabled={filledCount === 0}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 border-2 border-border bg-accent-bg px-4 py-2.5 font-display text-xs font-extrabold uppercase tracking-wider text-accent-ink disabled:opacity-45"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-border-strong bg-accent-bg px-4 py-2.5 font-display text-xs font-extrabold uppercase tracking-wider text-accent-ink disabled:opacity-45"
               >
                 <DownloadIcon className="w-4 h-4" />
                 <span>Cetak Strip (PNG)</span>
@@ -1761,7 +1761,7 @@ export function BilikCetakWorkspace() {
                 type="button"
                 onClick={() => handleExport("story")}
                 disabled={filledCount === 0}
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 border-2 border-border bg-bg px-4 py-2.5 font-display text-xs font-extrabold uppercase tracking-wider text-ink hover:bg-surface-alt disabled:opacity-45"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-border bg-surface px-4 py-2.5 font-display text-xs font-extrabold uppercase tracking-wider text-ink hover:bg-surface-alt disabled:opacity-45"
               >
                 <DownloadIcon className="w-4 h-4" />
                 <span>Simpan IG Story (9:16)</span>

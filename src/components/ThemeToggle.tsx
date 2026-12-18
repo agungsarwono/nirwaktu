@@ -50,7 +50,7 @@ export function ThemeToggle() {
           ? "Ganti ke mode terang Zine Senja"
           : "Ganti ke mode gelap Tembok Venue"
       }
-      className="inline-flex min-h-[44px] items-center gap-2 border border-border bg-surface px-3 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-ink transition-colors hover:bg-surface-alt active:translate-y-[1px]"
+      className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-border bg-surface px-3 py-2 font-mono text-xs font-semibold uppercase tracking-wider text-ink transition-colors hover:bg-surface-alt active:translate-y-[1px]"
     >
       {isDark ? <SunIcon className="w-4 h-4" /> : <MoonIcon className="w-4 h-4" />}
       <span>{isDark ? "Zine" : "Venue"}</span>

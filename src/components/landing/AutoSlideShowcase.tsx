@@ -407,7 +407,7 @@ export function AutoSlideShowcase() {
 
   return (
     <div className="w-full">
-      <div className="marquee-container w-full overflow-hidden border-y-2 border-border bg-[#121418] py-7 sm:py-10">
+      <div className="marquee-container w-full overflow-hidden border-y border-border bg-[#121418] py-7 sm:py-10">
         <div
           className={`marquee-track flex w-max animate-poster-loop ${
             paused ? "marquee-paused" : ""
@@ -420,7 +420,7 @@ export function AutoSlideShowcase() {
                 key={poster.id}
                 href={poster.href}
                 aria-label={poster.ariaLabel}
-                className="block w-[235px] sm:w-[285px] lg:w-[325px] aspect-[3/4] shrink-0 overflow-hidden transition-transform duration-300 hover:scale-[1.02] focus-visible:scale-[1.02]"
+                className="block w-[235px] sm:w-[285px] lg:w-[325px] aspect-[3/4] shrink-0 overflow-hidden rounded-xl ring-1 ring-white/15 shadow-[0_14px_32px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:scale-[1.02] focus-visible:scale-[1.02]"
               >
                 <PosterArtwork id={poster.id} />
               </Link>
@@ -435,7 +435,7 @@ export function AutoSlideShowcase() {
             {POSTERS.map((poster) => (
               <div
                 key={`dup-${poster.id}`}
-                className="block w-[235px] sm:w-[285px] lg:w-[325px] aspect-[3/4] shrink-0 overflow-hidden"
+                className="block w-[235px] sm:w-[285px] lg:w-[325px] aspect-[3/4] shrink-0 overflow-hidden rounded-xl ring-1 ring-white/15 shadow-[0_14px_32px_rgba(0,0,0,0.45)]"
               >
                 <PosterArtwork id={poster.id} />
               </div>
@@ -452,7 +452,7 @@ export function AutoSlideShowcase() {
           type="button"
           onClick={() => setPaused((prev) => !prev)}
           aria-pressed={paused}
-          className="inline-flex min-h-[44px] items-center border border-border bg-surface px-3.5 py-1.5 font-mono text-xs font-bold uppercase text-ink hover:bg-surface-alt"
+          className="inline-flex min-h-[44px] items-center rounded-lg border border-border bg-surface px-3.5 py-1.5 font-mono text-xs font-bold uppercase text-ink transition-colors hover:bg-surface-alt"
         >
           {paused ? "Putar Slide" : "Jeda Slide"}
         </button>
